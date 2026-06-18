@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bazar & Magazine Silvina | Parallax Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body, html { height: 100%; font-family: 'Poppins', sans-serif; color: #333; background-color: white; }
+
+        /* --- BOTÃO DE TELEFONE REFINADO --- */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 9999;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+        }
+
+        .logo { font-family: 'Montserrat', sans-serif; font-weight: 800; color: #d81b60; font-size: 1.3rem; }
+
+        .btn-contato {
+            background: #d81b60;
+            color: white !important;
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            box-shadow: 0 4px 12px rgba(216, 27, 96, 0.3);
+        }
+        .btn-contato:hover { background: #ad1457; transform: translateY(-2px); }
+
+        /* --- EFEITO PARALLAX CORE --- */
+        .parallax {
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        /* Imagem 1: Principal */
+        .bg1 { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=1920&q=80'); }
+        
+        /* Imagem 2: Meio do site */
+        .bg2 { background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1472851294608-062f824d29cc?auto=format&fit=crop&w=1920&q=80'); height: 60%; }
+
+        /* Seções de Texto (O conteúdo que "sobe") */
+        .section-white {
+            padding: 80px 10%;
+            background: white;
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        h1 { font-family: 'Montserrat', sans-serif; font-size: 3.5rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.5); }
+        h2 { font-family: 'Montserrat', sans-serif; font-size: 2.2rem; color: #d81b60; margin-bottom: 20px; }
+
+        /* Grid Categorias */
+        .grid-servicos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        .card { padding: 30px; border-radius: 15px; background: #fdf2f5; transition: 0.3s; }
+        .card:hover { transform: translateY(-10px); background: #d81b60; color: white; }
+        .card i { font-size: 2.5rem; margin-bottom: 15px; display: block; }
+
+        /* --- SEÇÃO INSTAGRAM --- */
+        .insta-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 40px;
+        }
+        .insta-box {
+            aspect-ratio: 1/1;
+            overflow: hidden;
+            border-radius: 10px;
+            position: relative;
+        }
+        .insta-box img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .insta-box:hover img { transform: scale(1.1); filter: brightness(0.6); }
+
+        /* WhatsApp Flutuante */
+        .whats-fixo {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 10000;
+            text-decoration: none;
+        }
+
+        footer { background: #1a1a1a; color: white; padding: 50px 10%; text-align: center; }
+
+        /* Mobile Fix */
+        @media (max-width: 768px) {
+            .parallax { background-attachment: scroll; } /* Melhor performance em celular */
+            h1 { font-size: 2.2rem; }
+            .btn-contato span { display: none; } /* Deixa só o ícone no celular */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">SILVINA BAZAR</div>
+        <a href="tel:11946028133" class="btn-contato">
+            <i class="fas fa-phone-alt"></i>
+            <span>(11) 94602-8133</span>
+        </a>
+    </header>
+
+    <!-- PRIMEIRA DOBRA PARALLAX -->
+    <div class="parallax bg1">
+        <div>
+            <h1>Bazar & Magazine Silvina</h1>
+            <p style="font-size: 1.2rem; margin-top: 10px;">Sua loja de variedades em Ferrazópolis</p>
+        </div>
+    </div>
+
+    <!-- CONTEÚDO 1 -->
+    <section class="section-white">
+        <h2>O que você procura, está aqui.</h2>
+        <p>Papelaria completa, presentes criativos e utilidades para o seu lar.</p>
+        
+        <div class="grid-servicos">
+            <div class="card">
+                <i class="fas fa-pencil-ruler"></i>
+                <h3>Papelaria</h3>
+                <p>Tudo para sua escola ou escritório com os melhores preços.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-gift"></i>
+                <h3>Presentes</h3>
+                <p>Mimos especiais para todas as idades e ocasiões.</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-home"></i>
+                <h3>Utilidades</h3>
+                <p>Itens práticos que facilitam o seu dia a dia em casa.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEGUNDA DOBRA PARALLAX (DIVISOR) -->
+    <div class="parallax bg2">
+        <h2>Qualidade que você confia.</h2>
+    </div>
+
+    <!-- SEÇÃO INSTAGRAM -->
+    <section class="section-white">
+        <h2>Visto no Instagram</h2>
+        <p>Siga @bazar.magazine_silvina para novidades diárias</p>
+        
+        <div class="insta-grid">
+            <div class="insta-box">
+                <img src="https://images.unsplash.com/photo-1544816153-16ad4614ff28?auto=format&fit=crop&w=400&q=80" alt="Instagram">
+            </div>
+            <div class="insta-box">
+                <img src="https://images.unsplash.com/photo-1512418490979-92798ccc1380?auto=format&fit=crop&w=400&q=80" alt="Instagram">
+            </div>
+            <div class="insta-box">
+                <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=400&q=80" alt="Instagram">
+            </div>
+            <div class="insta-box">
+                <img src="https://images.unsplash.com/photo-1513151233558-d860c5398176?auto=format&fit=crop&w=400&q=80" alt="Instagram">
+            </div>
+        </div>
+        
+        <a href="https://www.instagram.com/bazar.magazine_silvina" target="_blank" style="display: inline-block; margin-top: 30px; color: #E1306C; font-weight: bold; text-decoration: none;">Ver Perfil Completo →</a>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div style="margin-bottom: 30px;">
+            <h3 style="margin-bottom: 10px;">Bazar & Magazine Silvina</h3>
+            <p>📍 Av. Visconde De Cairu, 20 - Ferrazópolis</p>
+            <p>São Bernardo do Campo - SP</p>
+        </div>
+        <p style="opacity: 0.5; font-size: 0.8rem;">© 2024 - Todos os direitos reservados.</p>
+    </footer>
+
+    <!-- BOTÃO WHATSAPP -->
+    <a href="https://wa.me/5511946028133" class="whats-fixo" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+</body>
+</html>
